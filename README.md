@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Board
 
-## Getting Started
+A focused task board with a static login flow, local persistence, and drag-and-drop. No backend.
 
-First, run the development server:
+## Features
+
+- Login page with hardcoded credentials and remember-me storage
+- Protected routes with logout
+- Task CRUD with fields: title, description, priority, due date, tags, created at
+- Drag and drop between Todo, Doing, Done
+- Search by title, filter by priority, sort by due date (empty last)
+- Local persistence with safe hydration and reset confirmation
+- Latest actions feed (create, edit, move, delete)
+
+## Credentials
+
+- Email: intern@demo.com
+- Password: intern123
+
+## Setup
+
+1. Install dependencies
+
+```bash
+npm install
+```
+
+2. Run the app
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+3. Open the app
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- http://localhost:3000
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Tests
 
-## Learn More
+```bash
+npm test
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Project Notes
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- State management uses a reducer with localStorage persistence for the board.
+- Authentication is client-side only, stored in localStorage or sessionStorage based on the remember-me setting.
+- Empty or invalid storage is handled safely on load.
+- Drag-and-drop is implemented with the native HTML5 API for simplicity.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## File Map
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Login page: app/login/page.tsx
+- Board page: app/board/page.tsx
+- Board state: hooks/useBoard.ts, lib/boardReducer.ts, lib/boardStorage.ts
+- Auth state: hooks/useAuth.ts, lib/authStorage.ts
+- Components: components/
+- Tests: __tests__/
