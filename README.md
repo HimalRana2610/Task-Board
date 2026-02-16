@@ -46,6 +46,6 @@ npm run dev
 
 - Login page: `app/login/page.tsx`
 - Board page: `app/board/page.tsx`
-- Board state: `hooks/useBoard.ts`, `lib/boardReducer.ts`,  lib/boardStorage.ts 
+- Board state: `hooks/useBoard.ts`, `lib/boardReducer.ts`, `lib/boardStorage.ts`
 - Auth state: `hooks/useAuth.ts`, `lib/authStorage.ts`
 - Components: `components/`
