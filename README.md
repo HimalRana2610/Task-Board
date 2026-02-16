@@ -35,12 +35,6 @@ npm run dev
 
 - http://localhost:3000
 
-## Tests
-
-```bash
-npm test
-```
-
 ## Project Notes
 
 - State management uses a reducer with localStorage persistence for the board.
@@ -50,9 +44,8 @@ npm test
 
 ## File Map
 
-- Login page: app/login/page.tsx
-- Board page: app/board/page.tsx
-- Board state: hooks/useBoard.ts, lib/boardReducer.ts, lib/boardStorage.ts
-- Auth state: hooks/useAuth.ts, lib/authStorage.ts
-- Components: components/
-- Tests: __tests__/
+- Login page: `app/login/page.tsx`
+- Board page: `app/board/page.tsx`
+- Board state: `hooks/useBoard.ts`, `lib/boardReducer.ts`,  lib/boardStorage.ts 
+- Auth state: `hooks/useAuth.ts`, `lib/authStorage.ts`
+- Components: `components/`
